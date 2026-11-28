@@ -18,8 +18,10 @@ Item {
     readonly property var pywal: QsServices.Pywal.dock
     readonly property var hypr: QsServices.Hypr
 
-    property var pinnedModel: buildPinnedModel()
-    property var runningModel: buildRunningModel(pinnedModel)
+    // Keep plain arrays (populated imperatively by updateDockItems) so Hypr.toplevels.values
+    // updates do not re-evaluate bindings and recreate Repeater delegates every 2s.
+    property var pinnedModel: []
+    property var runningModel: []
     property int dockStateRevision: 0
 
     // Minecraft & app instance cache
